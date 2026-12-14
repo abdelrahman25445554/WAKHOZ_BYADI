@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمعية وَخُذْ بِيَدِي | WAKHOZ BYADI CHARITY ASSOCIATION</title>
+    
+    <!-- استيراد خطوط جوجل العربية (Cairo & Tajawal) والإنجليزية (Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استيراد مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعدادات Tailwind بألوان الهوية البصرية لجمعية وَخُذْ بِيَدِي -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                        english: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brandTeal: {
+                            50: '#f0f7f9',
+                            100: '#d9ecf1',
+                            600: '#166980',
+                            700: '#0F4C5C',
+                            800: '#0b3a47',
+                            900: '#082b35',
+                        },
+                        brandGreen: {
+                            50: '#f1f8f7',
+                            100: '#dcf0ed',
+                            500: '#3c9688',
+                            600: '#2D7A6E',
+                            700: '#236157',
+                        },
+                        brandAmber: {
+                            50: '#fdf7f0',
+                            100: '#faead7',
+                            500: '#E08E45',
+                            600: '#c97832',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F9FAFB;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        .font-english {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .soft-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 76, 92, 0.08), 0 8px 10px -6px rgba(15, 76, 92, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-brandTeal-700 selection:text-white">
+
+    <!-- 1. شريط التنقل العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار المرسوم بتقنية SVG + اسم الجمعية -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center shrink-0 p-1 group-hover:scale-105 transition-transform">
+                        <!-- أيقونة الشعار المصغرة SVG -->
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="شعار جمعية وَخُذْ بِيَدِي">
+                            <defs>
+                                <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0F4C5C"/>
+                                    <stop offset="55%" stop-color="#2D7A6E"/>
+                                    <stop offset="100%" stop-color="#E08E45"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- الإطار الدائري -->
+                            <circle cx="100" cy="100" r="88" fill="none" stroke="url(#ringGrad1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="490 45"/>
+                            <!-- الشجرة والقلب -->
+                            <path d="M94 134 C95 112, 95 96, 100 84 C105 96, 105 112, 106 134 Z" fill="#2D7A6E"/>
+                            <path d="M97 108 C84 100, 75 90, 72 80" fill="none" stroke="#2D7A6E" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M103 108 C116 100, 125 90, 128 80" fill="none" stroke="#2D7A6E" stroke-width="5" stroke-linecap="round"/>
+                            <!-- القلب البرتقالي في منتصف الشجرة -->
+                            <path d="M100 76 C94 67, 81 69, 81 79 C81 88, 100 98, 100 98 C100 98, 119 88, 119 79 C119 69, 106 67, 100 76 Z" fill="#E08E45"/>
+                            <!-- أوراق الشجرة الخضراء -->
+                            <ellipse cx="100" cy="44" rx="7" ry="13" fill="#2D7A6E"/>
+                            <ellipse cx="79" cy="51" rx="7" ry="12" transform="rotate(-30 79 51)" fill="#3c9688"/>
+                            <ellipse cx="121" cy="51" rx="7" ry="12" transform="rotate(30 121 51)" fill="#3c9688"/>
+                            <ellipse cx="62" cy="68" rx="6.5" ry="11" transform="rotate(-55 62 68)" fill="#2D7A6E"/>
+                            <ellipse cx="138" cy="68" rx="6.5" ry="11" transform="rotate(55 138 68)" fill="#2D7A6E"/>
+                            <ellipse cx="56" cy="90" rx="6" ry="10" transform="rotate(-75 56 90)" fill="#3c9688"/>
+                            <ellipse cx="144" cy="90" rx="6" ry="10" transform="rotate(75 144 90)" fill="#3c9688"/>
+                            <!-- اليد اليسرى (أزرق بترولي) -->
+                            <path d="M24 128 C38 148, 72 158, 108 143 C114 140, 113 133, 105 134 C82 138, 62 132, 46 116 Z" fill="#0F4C5C"/>
+                            <!-- اليد اليمنى (برتقالي دافئ) -->
+                            <path d="M174 114 C156 122, 134 124, 112 132 C106 134, 108 140, 116 139 C138 136, 158 131, 174 124 Z" fill="#E08E45"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl text-brandTeal-700 block leading-tight">وَخُذْ بِيَدِي</span>
+                        <span class="font-english text-[11px] text-brandGreen-600 font-bold tracking-wider">WAKHOZ BYADI</span>
+                    </div>
+                </a>
+
+                <!-- أزرار سريعة في الهيدر -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a href="#donate" class="px-4 py-2.5 rounded-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-heading font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                        <span>تبرع الآن</span>
+                    </a>
+                    <a href="https://forms.gle/CPNJdVFCZEQwVJaVA" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-brandTeal-50 hover:bg-brandTeal-100 text-brandTeal-700 font-heading font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>انضم إلينا</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow">
+        <!-- 2. القسم الرئيسي (Hero & Full SVG Emblem) -->
+        <section class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16">
+            <!-- خلفيات ضوئية ناعمة مستوحاة من ألوان الجمعية -->
+            <div class="absolute top-0 right-1/4 w-80 h-80 bg-brandGreen-100/50 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-brandAmber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative z-10">
+                <!-- بطاقة عرض الشعار الكامل المرسوم بتقنية SVG عالية الدقة -->
+                <div class="mx-auto w-72 sm:w-80 bg-white p-6 rounded-3xl shadow-xl shadow-brandTeal-900/5 border border-slate-100 mb-8">
+                    <svg viewBox="0 0 360 330" class="w-full h-auto mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار جمعية وَخُذْ بِيَدِي - WAKHOZ BYADI CHARITY ASSOCIATION">
+                        <defs>
+                            <linearGradient id="heroOuterRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0F4C5C"/>
+                                <stop offset="50%" stop-color="#2D7A6E"/>
+                                <stop offset="100%" stop-color="#E08E45"/>
+                            </linearGradient>
+                            <linearGradient id="heroInnerRing" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E08E45"/>
+                                <stop offset="55%" stop-color="#2D7A6E"/>
+                                <stop offset="100%" stop-color="#0F4C5C"/>
+                            </linearGradient>
+                            <linearGradient id="tealHandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0F4C5C"/>
+                                <stop offset="100%" stop-color="#1b6f85"/>
+                            </linearGradient>
+                            <linearGradient id="orangeHandGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E08E45"/>
+                                <stop offset="100%" stop-color="#eca564"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- الإطار الدائري المزدوج -->
+                        <circle cx="180" cy="112" r="94" fill="none" stroke="url(#heroOuterRing)" stroke-width="7" stroke-linecap="round" stroke-dasharray="510 55"/>
+                        <circle cx="180" cy="112" r="85" fill="none" stroke="url(#heroInnerRing)" stroke-width="3" stroke-linecap="round" stroke-dasharray="430 95" opacity="0.85"/>
+
+                        <!-- جذع وأغصان الشجرة -->
+                        <path d="M174 152 C175 130, 175 112, 180 96 C185 112, 185 130, 186 152 Z" fill="#2D7A6E"/>
+                        <path d="M177 125 C160 116, 148 103, 144 90" fill="none" stroke="#2D7A6E" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M183 125 C200 116, 212 103, 216 90" fill="none" stroke="#2D7A6E" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M176 135 C154 130, 140 121, 132 110" fill="none" stroke="#3c9688" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M184 135 C206 130, 220 121, 228 110" fill="none" stroke="#3c9688" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- القلب البرتقالي الدافئ في منتصف الشجرة -->
+                        <path d="M180 86 C173 76, 159 78, 159 89 C159 99, 180 111, 180 111 C180 111, 201 99, 201 89 C201 78, 187 76, 180 86 Z" fill="#E08E45"/>
+
+                        <!-- أوراق الشجرة الخضراء المتناسقة -->
+                        <ellipse cx="180" cy="48" rx="6.5" ry="13" fill="#2D7A6E"/>
+                        <ellipse cx="158" cy="54" rx="6" ry="12" transform="rotate(-28 158 54)" fill="#3c9688"/>
+                        <ellipse cx="202" cy="54" rx="6" ry="12" transform="rotate(28 202 54)" fill="#3c9688"/>
+                        <ellipse cx="139" cy="68" rx="6" ry="11.5" transform="rotate(-50 139 68)" fill="#2D7A6E"/>
+                        <ellipse cx="221" cy="68" rx="6" ry="11.5" transform="rotate(50 221 68)" fill="#2D7A6E"/>
+                        <ellipse cx="127" cy="88" rx="5.5" ry="10.5" transform="rotate(-68 127 88)" fill="#3c9688"/>
+                        <ellipse cx="233" cy="88" rx="5.5" ry="10.5" transform="rotate(68 233 88)" fill="#3c9688"/>
+                        <ellipse cx="123" cy="110" rx="5" ry="9.5" transform="rotate(-82 123 110)" fill="#2D7A6E"/>
+                        <ellipse cx="237" cy="110" rx="5" ry="9.5" transform="rotate(82 237 110)" fill="#2D7A6E"/>
+
+                        <!-- اليد اليسرى الكبيرة الحاضنة (أزرق بترولي) -->
+                        <path d="M96 142 C114 166, 152 178, 194 161 C201 158, 199 150, 190 151 C165 155, 141 148, 121 129 Z" fill="url(#tealHandGrad)"/>
+                        <path d="M132 142 C148 148, 166 150, 184 147 C189 146, 188 141, 182 141 C165 143, 150 141, 136 135 Z" fill="#1b6f85" opacity="0.8"/>
+
+                        <!-- اليد اليمنى الممدودة للمساعدة (برتقالي دافئ) -->
+                        <path d="M262 126 C242 135, 218 137, 194 146 C187 149, 189 155, 198 154 C222 151, 244 145, 262 137 Z" fill="url(#orangeHandGrad)"/>
+                        <path d="M238 132 C222 136, 206 139, 192 143 C188 144, 189 147, 194 146 C209 143, 224 140, 238 136 Z" fill="#c97832" opacity="0.5"/>
+
+                        <!-- النص العربي الرسمي داخل الشعار: وَخُذْ بِيَدِي -->
+                        <text x="180" y="256" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="40" fill="#0F4C5C">وَخُذْ بِيَدِي</text>
+
+                        <!-- النص الإنجليزي الرسمي المعدل: WAKHOZ BYADI CHARITY ASSOCIATION -->
+                        <text x="180" y="286" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#1e293b">WAKHOZ BYADI CHARITY ASSOCIATION</text>
+                        <text x="180" y="305" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="600" font-size="10" letter-spacing="1.4" fill="#2D7A6E">HELPING HANDS, BRIGHTER FUTURES</text>
+                    </svg>
+                </div>
+
+                <!-- اسم الجمعية والشعار اللفظي -->
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-brandTeal-700 mb-3">
+                    جمعية وَخُذْ بِيَدِي
+                </h1>
+                <p class="font-english font-bold text-xs sm:text-sm text-brandAmber-600 tracking-widest uppercase mb-5" dir="ltr">
+                    WAKHOZ BYADI CHARITY ASSOCIATION — HELPING HANDS, BRIGHTER FUTURES
+                </p>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8">
+                    نمدُّ يد العون والرحمة لكل محتاج، ونؤمن أن تكاتفنا معاً يصنع مستقبلاً أكثر إشراقاً ودفئاً في مجتمعنا.
+                </p>
+
+                <!-- زر الانضمام للجمعية -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://forms.gle/CPNJdVFCZEQwVJaVA" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-brandTeal-700 to-brandGreen-600 hover:from-brandTeal-800 hover:to-brandGreen-700 text-white font-heading font-bold text-lg shadow-lg shadow-brandTeal-700/20 transition-all flex items-center justify-center gap-3 group">
+                        <i data-lucide="hand-heart" class="w-6 h-6 text-brandAmber-100 group-hover:scale-110 transition-transform"></i>
+                        <span>انضم إلى فريق الجمعية</span>
+                        <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم التبرع عبر المحفظة الإلكترونية -->
+        <section id="donate" class="py-8 sm:py-12">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 relative overflow-hidden">
+                    <!-- شريط علوي بألوان الهوية -->
+                    <div class="absolute top-0 right-0 left-0 h-2 bg-gradient-to-l from-brandTeal-700 via-brandGreen-600 to-brandAmber-500"></div>
+
+                    <div class="text-center max-w-lg mx-auto mb-8">
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-brandAmber-50 text-brandAmber-600 flex items-center justify-center border border-brandAmber-100">
+                            <i data-lucide="smartphone" class="w-7 h-7"></i>
+                        </div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-brandTeal-700 mb-2">
+                            التبرع عبر المحفظة الإلكترونية
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            يمكنك المساهمة في الخير بكل سهولة وأمان عبر التحويل إلى رقم المحفظة الإلكترونية المعتمد للجمعية
+                        </p>
+                    </div>
+
+                    <!-- صندوق رقم المحفظة مع زر النسخ -->
+                    <div class="max-w-md mx-auto bg-brandTeal-50/70 border-2 border-brandTeal-100 rounded-2xl p-5 sm:p-6 text-center">
+                        <span class="inline-block text-xs font-bold text-brandGreen-700 bg-brandGreen-100/80 px-3 py-1 rounded-full mb-3">
+                            رقم المحفظة الإلكترونية للتبرع
+                        </span>
+                        
+                        <div class="font-mono font-extrabold text-3xl sm:text-4xl text-brandTeal-800 tracking-wider my-2 select-all" dir="ltr" id="wallet-number">
+                            01050751404
+                        </div>
+
+                        <div class="mt-5">
+                            <button onclick="copyWalletNumber()" id="copy-btn" class="w-full py-3.5 px-6 rounded-xl bg-brandTeal-700 hover:bg-brandTeal-800 active:scale-[0.99] text-white font-heading font-bold text-base shadow-md transition-all flex items-center justify-center gap-2.5">
+                                <i data-lucide="copy" class="w-5 h-5" id="copy-icon"></i>
+                                <span id="copy-btn-text">نسخ رقم المحفظة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم التواصل ومتابعة الجمعية (إنستغرام وفيسبوك) -->
+        <section id="contact" class="py-8 sm:py-14">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8">
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-brandTeal-700 mb-2">
+                        تواصل معنا
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        للاستفسارات أو متابعة أنشطتنا، يسعدنا تواصلكم معنا عبر صفحاتنا الرسمية
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- بطاقة إنستغرام -->
+                    <a href="https://www.instagram.com/team_wakhoz_beady?gwpx=bG5rbTU0cmZsa2x5&utm_source=qr" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="soft-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="instagram" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-right flex-grow">
+                            <h3 class="font-heading font-bold text-lg text-slate-800 group-hover:text-pink-600 transition-colors">
+                                إنستغرام
+                            </h3>
+                            <p class="font-english text-xs text-slate-500 mt-0.5" dir="ltr">@team_wakhoz_beady</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-slate-50 group-hover:bg-pink-50 text-slate-400 group-hover:text-pink-600 flex items-center justify-center transition-colors">
+                            <i data-lucide="arrow-up-left" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+
+                    <!-- بطاقة فيسبوك -->
+                    <a href="https://www.facebook.com/share/1CMmjDpGCD/?mibextid=wwXIfr" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="soft-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="facebook" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-right flex-grow">
+                            <h3 class="font-heading font-bold text-lg text-slate-800 group-hover:text-[#1877F2] transition-colors">
+                                فيسبوك
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">الصفحة الرسمية للجمعية</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-slate-50 group-hover:bg-blue-50 text-slate-400 group-hover:text-[#1877F2] flex items-center justify-center transition-colors">
+                            <i data-lucide="arrow-up-left" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. تذييل الصفحة البسيط (Footer) -->
+    <footer class="bg-white border-t border-slate-100 py-8 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3">
+            <p class="font-heading font-bold text-brandTeal-700 text-base">
+                وَخُذْ بِيَدِي - <span class="font-english">WAKHOZ BYADI</span>
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-500 font-medium">
+                <a href="https://forms.gle/CPNJdVFCZEQwVJaVA" target="_blank" rel="noopener noreferrer" class="hover:text-brandTeal-700 transition-colors">انضم إلينا</a>
+                <span>•</span>
+                <a href="#donate" class="hover:text-brandTeal-700 transition-colors">التبرع</a>
+                <span>•</span>
+                <a href="https://www.instagram.com/team_wakhoz_beady?gwpx=bG5rbTU0cmZsa2x5&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-brandTeal-700 transition-colors">إنستغرام</a>
+                <span>•</span>
+                <a href="https://www.facebook.com/share/1CMmjDpGCD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hover:text-brandTeal-700 transition-colors">فيسبوك</a>
+            </div>
+            <p class="font-english text-[11px] text-slate-400 font-semibold tracking-wider uppercase" dir="ltr">
+                HELPING HANDS, BRIGHTER FUTURES
+            </p>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق (Toast) عند نسخ رقم المحفظة -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brandTeal-800 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-heading font-bold whitespace-nowrap">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-brandGreen-500"></i>
+        <span>تم نسخ الرقم بنجاح</span>
+    </div>
+
+    <script>
+        // دالة نسخ رقم المحفظة الإلكترونية باستخدام execCommand لضمان التوافق التام
+        function copyWalletNumber() {
+            const walletNumber = '01050751404';
+            const tempInput = document.createElement('input');
+            tempInput.value = walletNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // تحديث شكل الزر مؤقتاً للتأكيد البصري
+            const btn = document.getElementById('copy-btn');
+            const btnText = document.getElementById('copy-btn-text');
+            btn.classList.remove('bg-brandTeal-700', 'hover:bg-brandTeal-800');
+            btn.classList.add('bg-brandGreen-600');
+            btnText.textContent = 'تم نسخ الرقم بنجاح ✓';
+
+            // إظهار الإشعار المنبثق
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                btn.classList.remove('bg-brandGreen-600');
+                btn.classList.add('bg-brandTeal-700', 'hover:bg-brandTeal-800');
+                btnText.textContent = 'نسخ رقم المحفظة';
+            }, 3000);
+        }
+
+        // تهيئة الأيقونات عند تحميل الصفحة
+        window.onload = function() {
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
